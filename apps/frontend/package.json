@@ -1,5 +1,5 @@
 {
-      "name": "Sticky Note App",
+      "name": "@collab-board/frontend",
       "version": "0.1.0",
       "private": true,
       "dependencies": {
