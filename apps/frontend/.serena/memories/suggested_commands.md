@@ -1,0 +1,4 @@
+- `npm install` – install dependencies (React 18 + Vite template).
+- `npm run dev` – start Vite dev server with HMR (default at http://localhost:3000).
+- `npm run build` – create production build via Vite.
+- Optional: `npm audit` / `npm audit fix --force` – address npm vulnerabilities if needed.

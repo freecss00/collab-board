@@ -1,0 +1,3 @@
+- After significant edits, run `npm run build` to ensure Vite/TypeScript compilation succeeds (no automated tests configured).
+- If styles/components touched heavily, manually verify in `npm run dev` since no automated UI tests exist.
+- Check for TypeScript errors directly in editor/`npm run build`; no dedicated lint/test scripts are configured yet.

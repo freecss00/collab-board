@@ -1,0 +1,5 @@
+- Components use React function components with TypeScript interfaces for props; hooks (`useState`, `useEffect`, etc.) manage state locally.
+- Styling relies on Tailwind utility classes embedded directly in JSX strings; avoid inline styles except for dynamic sizing/positioning (e.g., `style={{ left, top }}` for notes).
+- UI primitives (Button, Badge, Input, etc.) come from shadcn-generated files under `src/components/ui`; prefer using these instead of raw HTML elements to maintain consistent styling/variants.
+- Japanese copy text is already embedded in UI labels/placeholders; keep language consistent unless requirements change.
+- State is kept immutable (using `map`/`filter` to update arrays); avoid mutating note objects directly.
