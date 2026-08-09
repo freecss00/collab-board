@@ -1,9 +1,19 @@
+import { createServer } from 'http';
 import { WebSocket, WebSocketServer } from 'ws';
 import type { ClientCommand, ServerEvent } from '@collab-board/shared';
 import { applyCommand, getSnapshot } from './board';
 
 const PORT = Number(process.env.PORT ?? 8080);
-const wss = new WebSocketServer({ port: PORT });
+
+// Create HTTP server
+const server = createServer((req, res) => {
+  // Handle HTTP requests
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Collab Board Backend - WebSocket server running');
+});
+
+// Attach WebSocket server to HTTP server
+const wss = new WebSocketServer({ server });
 const clients = new Set<WebSocket>();
 
 function send(ws: WebSocket, event: ServerEvent): void {
@@ -47,4 +57,7 @@ wss.on('connection', (ws) => {
   ws.on('error', (err) => { console.error('ws error:', err); clients.delete(ws); });
 });
 
-console.log(`WebSocket server listening on ws://localhost:${PORT}`);
+server.listen(PORT, () => {
+  console.log(`WebSocket server listening on ws://localhost:${PORT}`);
+});
+
